@@ -21,12 +21,13 @@ To scaffold a brand-new project instead of using the current one, use `/relay-ne
    ```
    Add `--safe`/`-Safe` if the user asked for gated approvals instead of unattended agents.
    Add `--model <id>`/`-Model <id>` to run the three `agy` panes on something other than
-   the default `gemini-3.8-flash-medium` — `agy models` lists what the account can reach. A
+   the default `gemini-4-neon-high` — `agy models` lists what the account can reach. A
    single pane can be moved on its own with `RELAY_AGY_MODEL_EXECUTOR`, `_SCOUT` or
-   `_MUTATOR` in the environment instead.
+   `_MUTATOR` in the environment instead. The validator defaults to `claude-sonnet-5-6`;
+   `RELAY_VALIDATOR_MODEL` overrides it.
 
    If `opencode` is installed, `up` also builds a free-model fallback launcher for each
-   agy pane (default `opencode/big-pickle`, override with `RELAY_OPENCODE_MODEL*`). When
+   agy pane (default `opencode/deepseek-v4.1-flash-free`, override with `RELAY_OPENCODE_MODEL*`). When
    agy reports its quota exhausted, autopilot falls that pane to opencode on its own
    (`assert_agent_ready`) instead of retrying the same exhausted agy; you can do it by
    hand too — see `relay.sh restart`'s `--provider` flag below. It is a real degradation

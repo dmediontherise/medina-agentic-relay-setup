@@ -1028,10 +1028,12 @@ if ($Command -eq 'up') {
     # The shared default moved to gemini-3.8-flash-medium in the installed relay.sh some
     # time after 2026-09-11, and this port followed on 2026-10-11. To keep the reasoning
     # seats on the high tier, set RELAY_AGY_MODEL_EXECUTOR and RELAY_AGY_MODEL_SCOUT to
-    # gemini-3.8-flash-high.
+    # gemini-3.8-flash-high. On 2026-12-24 the default moved to gemini-4-neon-high, the
+    # newest Gemini 4 model in 'agy models', so all three seats are on a high tier again;
+    # gemini-4-neon-medium is the cheaper per-role choice.
     $agyModel = $Model
     if (-not $agyModel) { $agyModel = $env:RELAY_AGY_MODEL }
-    if (-not $agyModel) { $agyModel = 'gemini-3.8-flash-medium' }
+    if (-not $agyModel) { $agyModel = 'gemini-4-neon-high' }
     $agyModelExec  = if ($env:RELAY_AGY_MODEL_EXECUTOR) { $env:RELAY_AGY_MODEL_EXECUTOR } else { $agyModel }
     $agyModelScout = if ($env:RELAY_AGY_MODEL_SCOUT)    { $env:RELAY_AGY_MODEL_SCOUT }    else { $agyModel }
     $agyModelMut   = if ($env:RELAY_AGY_MODEL_MUTATOR)  { $env:RELAY_AGY_MODEL_MUTATOR }  else { $agyModel }
@@ -1040,13 +1042,12 @@ if ($Command -eq 'up') {
 
     # opencode fallback model for the three agy panes - only used when a pane's agy
     # quota is detected exhausted (see the quota entry in $script:FatalPatterns and
-    # Assert-AgentReady). opencode/big-pickle is one of opencode Zen's free, $0 models
-    # with the largest context window that doesn't carry the NVIDIA "trial only, no
-    # confidential data" or Meta training-data caveats the other free Zen models do -
-    # see 'opencode models --verbose'. RELAY_OPENCODE_MODEL (all three) or
+    # Assert-AgentReady). opencode/deepseek-v4.1-flash-free replaced big-pickle on
+    # 2026-12-24: it is the newest free, $0 Zen model, and the Zen docs list it as zero
+    # retention with no training use, where Big Pickle's data may be used for training. RELAY_OPENCODE_MODEL (all three) or
     # RELAY_OPENCODE_MODEL_{EXECUTOR,SCOUT,MUTATOR} (per role) override it.
     $ocModel = $env:RELAY_OPENCODE_MODEL
-    if (-not $ocModel) { $ocModel = 'opencode/big-pickle' }
+    if (-not $ocModel) { $ocModel = 'opencode/deepseek-v4.1-flash-free' }
     $ocModelExec  = if ($env:RELAY_OPENCODE_MODEL_EXECUTOR) { $env:RELAY_OPENCODE_MODEL_EXECUTOR } else { $ocModel }
     $ocModelScout = if ($env:RELAY_OPENCODE_MODEL_SCOUT)    { $env:RELAY_OPENCODE_MODEL_SCOUT }    else { $ocModel }
     $ocModelMut   = if ($env:RELAY_OPENCODE_MODEL_MUTATOR)  { $env:RELAY_OPENCODE_MODEL_MUTATOR }  else { $ocModel }
@@ -1077,7 +1078,7 @@ if ($Command -eq 'up') {
     $claudeMode = 'bypassPermissions'
     if ($Safe) { $claudeMode = 'acceptEdits' }
 
-    # Validator: Sonnet 5. Judgment only, grading evidence it did not gather.
+    # Validator: Sonnet 5.6. Judgment only, grading evidence it did not gather.
     #
     # Model history, because the round trip looks like indecision and is not: Opus
     # originally -> Sonnet on 2026-08-08 (the validator and the then-Sonnet scout together
@@ -1103,7 +1104,11 @@ if ($Command -eq 'up') {
     # prompt is prepended to every turn instead, so the rules on form bind as hard on turn
     # 40 as on turn 1. The role charter stays a boot read - it is the casebook, and it is
     # long; this file is the law, and it is short.
-    $valLauncher = Write-Launcher 'validator' "& `"$claudeExe`" --model claude-sonnet-5-5 --permission-mode $claudeMode --append-system-prompt-file `"$styleFile`" `"$valBoot`"`r`n"
+    # Pinned by full ID, not the 'sonnet' alias: the alias resolves to whatever the
+    # installed claude CLI knows, and 2.1.353 still mapped it to 5.5 (2026-12-24).
+    # RELAY_VALIDATOR_MODEL overrides.
+    $valModel = if ($env:RELAY_VALIDATOR_MODEL) { $env:RELAY_VALIDATOR_MODEL } else { 'claude-sonnet-5-6' }
+    $valLauncher = Write-Launcher 'validator' "& `"$claudeExe`" --model $valModel --permission-mode $claudeMode --append-system-prompt-file `"$styleFile`" `"$valBoot`"`r`n"
 
     # Scout: agy on the same Gemini tier as the executor (user's call, 2026-08-09; there
     # is no 3.6 Pro tier - see 'agy models'). Independence comes from role separation,
@@ -1270,7 +1275,7 @@ if ($Command -eq 'up') {
 
     Say "Relay up - all four agents answered."
     Say "  executor  : agy / $agyModelExec  -> $($ids['0'])"
-    Say "  validator : claude sonnet -> $($ids['1'])"
+    Say "  validator : claude / $valModel -> $($ids['1'])"
     Say "  scout     : agy / $agyModelScout  -> $($ids['2'])"
     Say "  mutator   : agy / $agyModelMut  -> $($ids['3'])"
     Say "  bus watch : -> $($ids['4'])"
