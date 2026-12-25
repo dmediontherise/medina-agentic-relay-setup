@@ -831,7 +831,7 @@ p{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
         <div class="rn-stage">Build</div>
         <div class="rn-desc">Execute the task file, report honestly</div>
         <div class="rn-tags">
-          <span class="rn-tag">gemini-3.8-flash-medium</span>
+          <span class="rn-tag">gemini-4-neon-high</span>
           <span class="rn-tag">executor charter</span>
         </div>
         <div class="rn-detail">
@@ -1223,10 +1223,10 @@ p{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
               <span class="tbb-div"><span class="c-comment"># Bring it up inside the project you want worked on</span></span>
               <span class="tbb-div"><span class="c-prompt">PS›</span> <span class="c-cmd">powershell -NoProfile -File "$env:USERPROFILE\.claude\relay\relay.ps1" up -Workspace .</span></span>
               <span class="tbb-div"><span class="c-ok">Relay up - all four agents answered.</span></span>
-              <span class="tbb-div"><span class="c-out">  executor  : agy / gemini-3.8-flash-medium  -&gt; %1</span></span>
-              <span class="tbb-div"><span class="c-out">  validator : claude sonnet -&gt; %2</span></span>
-              <span class="tbb-div"><span class="c-out">  scout     : agy / gemini-3.8-flash-medium  -&gt; %3</span></span>
-              <span class="tbb-div"><span class="c-out">  mutator   : agy / gemini-3.8-flash-medium  -&gt; %4</span></span>
+              <span class="tbb-div"><span class="c-out">  executor  : agy / gemini-4-neon-high  -&gt; %1</span></span>
+              <span class="tbb-div"><span class="c-out">  validator : claude / claude-sonnet-5-6 -&gt; %2</span></span>
+              <span class="tbb-div"><span class="c-out">  scout     : agy / gemini-4-neon-high  -&gt; %3</span></span>
+              <span class="tbb-div"><span class="c-out">  mutator   : agy / gemini-4-neon-high  -&gt; %4</span></span>
               <span class="tbb-div"><span class="c-comment"># Confirm each agent actually loaded its charter before trusting it</span></span>
               <span class="tbb-div"><span class="c-prompt">PS›</span> <span class="c-cmd">powershell -NoProfile -File "$env:USERPROFILE\.claude\relay\relay.ps1" capture -Agent executor</span></span>
               <span class="tbb-div"><span class="c-out">READY</span></span>
@@ -1435,10 +1435,10 @@ p{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
               <span class="tbb-div"><span class="c-comment"># Bring it up inside the project you want worked on</span></span>
               <span class="tbb-div"><span class="c-prompt">%</span> <span class="c-cmd">~/.claude/relay/relay.sh up -w .</span></span>
               <span class="tbb-div"><span class="c-ok">Relay up - all four agents answered.</span></span>
-              <span class="tbb-div"><span class="c-out">  executor  : agy / gemini-3.8-flash-medium  -&gt; %1</span></span>
-              <span class="tbb-div"><span class="c-out">  validator : claude sonnet -&gt; %2</span></span>
-              <span class="tbb-div"><span class="c-out">  scout     : agy / gemini-3.8-flash-medium  -&gt; %3</span></span>
-              <span class="tbb-div"><span class="c-out">  mutator   : agy / gemini-3.8-flash-medium  -&gt; %4</span></span>
+              <span class="tbb-div"><span class="c-out">  executor  : agy / gemini-4-neon-high  -&gt; %1</span></span>
+              <span class="tbb-div"><span class="c-out">  validator : claude / claude-sonnet-5-6 -&gt; %2</span></span>
+              <span class="tbb-div"><span class="c-out">  scout     : agy / gemini-4-neon-high  -&gt; %3</span></span>
+              <span class="tbb-div"><span class="c-out">  mutator   : agy / gemini-4-neon-high  -&gt; %4</span></span>
               <span class="tbb-div"><span class="c-comment"># Run every pending task unattended (or /relay-auto in Claude Code); RELAY_JEV is optional</span></span>
               <span class="tbb-div"><span class="c-prompt">%</span> <span class="c-cmd">RELAY_JEV=1 ~/.claude/relay/relay.sh autopilot</span></span>
             </div>
@@ -1566,10 +1566,10 @@ p{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
               <span class="tbb-div"><span class="c-out">[relay] executor bin : /home/you/.local/bin/agy</span></span>
               <span class="tbb-div"><span class="c-out">[relay] Waiting for agents to boot and clearing startup prompts...</span></span>
               <span class="tbb-div"><span class="c-ok">Relay up - all four agents answered.</span></span>
-              <span class="tbb-div"><span class="c-out">  executor  : agy / gemini-3.8-flash-medium  -&gt; %1</span></span>
-              <span class="tbb-div"><span class="c-out">  validator : claude sonnet -&gt; %2</span></span>
-              <span class="tbb-div"><span class="c-out">  scout     : agy / gemini-3.8-flash-medium  -&gt; %3</span></span>
-              <span class="tbb-div"><span class="c-out">  mutator   : agy / gemini-3.8-flash-medium  -&gt; %4</span></span>
+              <span class="tbb-div"><span class="c-out">  executor  : agy / gemini-4-neon-high  -&gt; %1</span></span>
+              <span class="tbb-div"><span class="c-out">  validator : claude / claude-sonnet-5-6 -&gt; %2</span></span>
+              <span class="tbb-div"><span class="c-out">  scout     : agy / gemini-4-neon-high  -&gt; %3</span></span>
+              <span class="tbb-div"><span class="c-out">  mutator   : agy / gemini-4-neon-high  -&gt; %4</span></span>
               <span class="tbb-div"><span class="c-comment"># Confirm each agent actually loaded its charter</span></span>
               <span class="tbb-div"><span class="c-prompt">$</span> <span class="c-cmd">~/.claude/relay/relay.sh capture -a executor -n 12</span></span>
               <span class="tbb-div"><span class="c-out">READY</span></span>
@@ -1899,10 +1899,10 @@ p{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
       <thead><tr><th>Role</th><th>Model</th><th>Job</th></tr></thead>
       <tbody>
         <tr><td><strong style="color:var(--text)">Orchestrator</strong></td><td class="mono">Claude Opus</td><td>Writes the task spec, dispatches, decides. Your interactive session.</td></tr>
-        <tr><td><strong style="color:var(--text)">Executor</strong></td><td class="mono">agy · gemini-3.8-flash-medium</td><td>Implements the task. Never grades its own work.</td></tr>
-        <tr><td><strong style="color:var(--text)">Scout</strong></td><td class="mono">agy · gemini-3.8-flash-medium</td><td>Writes its probes from the spec before the code exists, then re-runs verification, probes edge cases, audits test assertions. Records <strong style="color:var(--text)">observations only</strong> — never a verdict.</td></tr>
-        <tr><td><strong style="color:var(--text)">Mutator</strong></td><td class="mono">agy · gemini-3.8-flash-medium</td><td>Breaks the code on purpose in an isolated snapshot and reports which tests failed to notice. Runs in parallel, never on the critical path.</td></tr>
-        <tr><td><strong style="color:var(--text)">Validator</strong></td><td class="mono">Claude Sonnet 5.5</td><td>Grades spec vs. evidence, starting every grade from an empty context. Does not fix the code it judges; on a FAIL, writes the follow-up task.</td></tr>
+        <tr><td><strong style="color:var(--text)">Executor</strong></td><td class="mono">agy · gemini-4-neon-high</td><td>Implements the task. Never grades its own work.</td></tr>
+        <tr><td><strong style="color:var(--text)">Scout</strong></td><td class="mono">agy · gemini-4-neon-high</td><td>Writes its probes from the spec before the code exists, then re-runs verification, probes edge cases, audits test assertions. Records <strong style="color:var(--text)">observations only</strong> — never a verdict.</td></tr>
+        <tr><td><strong style="color:var(--text)">Mutator</strong></td><td class="mono">agy · gemini-4-neon-high</td><td>Breaks the code on purpose in an isolated snapshot and reports which tests failed to notice. Runs in parallel, never on the critical path.</td></tr>
+        <tr><td><strong style="color:var(--text)">Validator</strong></td><td class="mono">Claude Sonnet 5.6</td><td>Grades spec vs. evidence, starting every grade from an empty context. Does not fix the code it judges; on a FAIL, writes the follow-up task.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1956,7 +1956,7 @@ p{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
       then <em>compacted</em> before it reaches the validator: passing commands reduce to a one-line row, failures
       are pasted verbatim. Green output carries almost no information; red output carries all of it. Exploiting
       that asymmetry is what buys deep verification without a large token bill — and what keeps Claude affordable in
-      the one seat that is pure judgment. The validator defaults to <span class="mono">claude-sonnet-5-5</span> for the
+      the one seat that is pure judgment. The validator defaults to <span class="mono">claude-sonnet-5-6</span> for the
       same reason, and starts every grade from an empty context so no grade pays for the ones before it.
     </div>
   </div>
@@ -1967,7 +1967,7 @@ p{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
       <strong style="color:var(--text)">Free-model fallback for the agy panes.</strong> If <span class="mono">opencode</span>
       is installed, <span class="mono">up</span> builds a second launcher per executor/scout/mutator pane on one of
       <a href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener">opencode Zen</a>'s free, $0 models
-      (default <span class="mono">opencode/big-pickle</span>, no sign-in required). When agy reports its quota
+      (default <span class="mono">opencode/deepseek-v4.1-flash-free</span>, no sign-in required). When agy reports its quota
       exhausted, <span class="mono">autopilot</span> falls that pane onto opencode instead of retrying the same
       exhausted agy — and says so out loud in the run log, since a free model standing in for Gemini is a real
       degradation, not a silent equivalent swap. Do it by hand with
@@ -2450,10 +2450,10 @@ document.querySelectorAll('section[id]').forEach(s=>navObs.observe(s));
   const seq = [
     {t:'cmd',  p:'$', s:'~/.claude/relay/relay.sh up -w .'},
     {t:'ok',   s:'Relay up - all four agents answered.'},
-    {t:'out',  s:'  executor  : agy / gemini-3.8-flash-medium'},
-    {t:'out',  s:'  validator : claude sonnet'},
-    {t:'out',  s:'  scout     : agy / gemini-3.8-flash-medium'},
-    {t:'out',  s:'  mutator   : agy / gemini-3.8-flash-medium'},
+    {t:'out',  s:'  executor  : agy / gemini-4-neon-high'},
+    {t:'out',  s:'  validator : claude / claude-sonnet-5-6'},
+    {t:'out',  s:'  scout     : agy / gemini-4-neon-high'},
+    {t:'out',  s:'  mutator   : agy / gemini-4-neon-high'},
     {t:'gap'},
     {t:'cmd',  p:'$', s:'RELAY_JEV=1 ~/.claude/relay/relay.sh autopilot'},
     {t:'out',  s:'Jev gates ON'},

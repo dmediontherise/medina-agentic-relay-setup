@@ -31,10 +31,10 @@ lane_bin() {
 # <provider> <role> -> model. Reuses relay.sh's knobs: write = executor seat, every
 # read-only scouting role = scout seat, mutate = mutator seat.
 lane_model_for() {
-  local agy="${RELAY_AGY_MODEL:-gemini-3.8-flash-medium}" oc="${RELAY_OPENCODE_MODEL:-opencode/big-pickle}"
+  local agy="${RELAY_AGY_MODEL:-gemini-4-neon-high}" oc="${RELAY_OPENCODE_MODEL:-opencode/deepseek-v4.1-flash-free}"
   case "$1:$2" in
-    claude:validator) printf '%s' "${RELAY_VALIDATOR_MODEL:-claude-sonnet-5-5}" ;;
-    claude:*)         printf '%s' "${RELAY_INLINE_MODEL:-claude-opus-5-5}" ;;
+    claude:validator) printf '%s' "${RELAY_VALIDATOR_MODEL:-claude-sonnet-5-6}" ;;
+    claude:*)         printf '%s' "${RELAY_INLINE_MODEL:-claude-opus-5-6}" ;;
     agy:write)        printf '%s' "${RELAY_AGY_MODEL_EXECUTOR:-$agy}" ;;
     agy:mutate)       printf '%s' "${RELAY_AGY_MODEL_MUTATOR:-$agy}" ;;
     agy:*)            printf '%s' "${RELAY_AGY_MODEL_SCOUT:-$agy}" ;;

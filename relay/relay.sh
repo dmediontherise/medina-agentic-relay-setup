@@ -607,14 +607,14 @@ Medina Agentic Relay - tmux control plane
 
   agy model for the executor / scout / mutator panes, in precedence order:
     --model <id> on 'up'  >  RELAY_AGY_MODEL_{EXECUTOR,SCOUT,MUTATOR}  >  RELAY_AGY_MODEL
-    default: gemini-3.8-flash-medium      ('agy models' lists what you can reach)
+    default: gemini-4-neon-high      ('agy models' lists what you can reach)
 
   opencode fallback (executor/scout/mutator only, when agy's quota is exhausted):
     autopilot falls a pane to it automatically (assert_agent_ready); manually with
     'relay.sh restart -a <agent> --provider opencode', back to agy the same way with
     '--provider agy'. Model, in precedence order:
       RELAY_OPENCODE_MODEL_{EXECUTOR,SCOUT,MUTATOR}  >  RELAY_OPENCODE_MODEL
-    default: opencode/big-pickle, one of opencode Zen's free $0 models ('opencode
+    default: opencode/deepseek-v4.1-flash-free, one of opencode Zen's free $0 models ('opencode
     models --verbose' lists the rest). Opt out of the automatic fallback entirely
     with RELAY_NO_OPENCODE_FALLBACK=1.
 
@@ -853,8 +853,10 @@ cmd_up() {
   # both do reasoning the verdict depends on, which is why they used to default to the
   # high tier. The shared default moved to gemini-3.8-flash-medium some time after
   # 2026-09-11; to keep the reasoning seats on high, set RELAY_AGY_MODEL_EXECUTOR and
-  # RELAY_AGY_MODEL_SCOUT to gemini-3.8-flash-high.
-  local agy_model="${model_opt:-${RELAY_AGY_MODEL:-gemini-3.8-flash-medium}}"
+  # RELAY_AGY_MODEL_SCOUT to gemini-3.8-flash-high. On 2026-12-24 the default moved to
+  # gemini-4-neon-high, the newest Gemini 4 model in `agy models`, so all three seats are
+  # on a high tier again; gemini-4-neon-medium is the cheaper per-role choice.
+  local agy_model="${model_opt:-${RELAY_AGY_MODEL:-gemini-4-neon-high}}"
   local agy_model_exec="${RELAY_AGY_MODEL_EXECUTOR:-$agy_model}"
   local agy_model_scout="${RELAY_AGY_MODEL_SCOUT:-$agy_model}"
   local agy_model_mut="${RELAY_AGY_MODEL_MUTATOR:-$agy_model}"
@@ -863,13 +865,13 @@ cmd_up() {
 
   # opencode fallback model for the three agy panes - only used when a pane's agy
   # quota is detected exhausted (see pane_fault's quota heuristic and
-  # assert_agent_ready). opencode/big-pickle is one of opencode Zen's free,
-  # $0-cost models with the largest context window that doesn't carry the
-  # NVIDIA "trial only, no confidential data" or Meta training-data caveats the
-  # other free Zen models do - see `opencode models --verbose`. Override with
+  # assert_agent_ready). opencode/deepseek-v4.1-flash-free replaced big-pickle on
+  # 2026-12-24: it is the newest free, $0 Zen model, and the Zen docs list it as zero
+  # retention with no training use, where Big Pickle's data may be used for
+  # training. Override with
   # RELAY_OPENCODE_MODEL (all three panes) or RELAY_OPENCODE_MODEL_{EXECUTOR,SCOUT,MUTATOR}
   # (per role) if you'd rather use a different free (or paid, BYOK) opencode model.
-  local oc_model="${RELAY_OPENCODE_MODEL:-opencode/big-pickle}"
+  local oc_model="${RELAY_OPENCODE_MODEL:-opencode/deepseek-v4.1-flash-free}"
   local oc_model_exec="${RELAY_OPENCODE_MODEL_EXECUTOR:-$oc_model}"
   local oc_model_scout="${RELAY_OPENCODE_MODEL_SCOUT:-$oc_model}"
   local oc_model_mut="${RELAY_OPENCODE_MODEL_MUTATOR:-$oc_model}"
@@ -930,7 +932,10 @@ cmd_up() {
   # prompt is prepended to every turn instead, so the rules on form bind as hard on turn
   # 40 as on turn 1. The role charter stays a boot read - it is the casebook, and long;
   # this file is the law, and short.
-  l_val="$(write_launcher  validator "$(printf '%q --model claude-sonnet-5-5 --permission-mode %s --append-system-prompt-file %q %q' "$claude_exe" "$claude_mode" "$style_file" "$val_boot")")"
+  # Pinned by full ID, not the 'sonnet' alias: the alias resolves to whatever the
+  # installed claude CLI knows, and 2.1.353 still mapped it to 5.5 (2026-12-24).
+  local val_model="${RELAY_VALIDATOR_MODEL:-claude-sonnet-5-6}"
+  l_val="$(write_launcher  validator "$(printf '%q --model %s --permission-mode %s --append-system-prompt-file %q %q' "$claude_exe" "$val_model" "$claude_mode" "$style_file" "$val_boot")")"
   l_scout="$(write_launcher scout    "$(printf '%q --add-dir %q --model %s %s -i %q' "$agy_exe" "$workspace" "$agy_model_scout" "$exec_flags" "$scout_boot")")"
   l_mut="$(write_launcher  mutator   "$(printf '%q --add-dir %q --model %s %s -i %q' "$agy_exe" "$workspace" "$agy_model_mut" "$exec_flags" "$mut_boot")")"
   l_bus="$(write_launcher  buswatch  'while true; do clear; printf "== RELAY BUS ==\n\n"; find .relay -type f -name "*.md" -not -path "*/launch/*" -exec ls -lt {} + 2>/dev/null | head -14; sleep 3; done')"
@@ -1014,7 +1019,7 @@ cmd_up() {
 
   say "Relay up - all four agents answered."
   say "  executor  : agy / $agy_model_exec  -> $EXECUTOR_PANE"
-  say "  validator : claude sonnet -> $VALIDATOR_PANE"
+  say "  validator : claude / $val_model -> $VALIDATOR_PANE"
   say "  scout     : agy / $agy_model_scout  -> $SCOUT_PANE"
   say "  mutator   : agy / $agy_model_mut  -> $MUTATOR_PANE"
   say "  bus watch : -> $BUS_PANE"

@@ -163,7 +163,7 @@
       "id": "validator",
       "type": "security",
       "label": "Validator",
-      "sublabel": "Claude Sonnet 5.5",
+      "sublabel": "Claude Sonnet 5.6",
       "tag": "only paid seat",
       "pos": [
         1065,
